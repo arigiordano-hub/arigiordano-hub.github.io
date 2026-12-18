@@ -1,28 +1,701 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-mood="personale">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Arianna Giordano</title>
+  <title>Arianna Giordano · UX/UI design e sviluppo WordPress</title>
+  <meta name="description" content="Arianna Giordano, UX/UI design e sviluppo WordPress. Il tuo sito deve parlare con la tua voce: troviamola insieme.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f2de95'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='%23161616' text-anchor='middle'%3EAG%3C/text%3E%3C/svg%3E">
   <style>
+    /* ===== Font ospitati nel sito (licenza OFL) ===== */
+    @font-face { font-family: "Courier Prime"; src: url("fonts/courier-prime-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Courier Prime"; src: url("fonts/courier-prime-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+    @font-face { font-family: "Courier Prime"; src: url("fonts/courier-prime-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Open Sans"; src: url("fonts/open-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+    @font-face { font-family: "Nunito Sans"; src: url("fonts/nunito-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Nunito Sans"; src: url("fonts/nunito-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+    @font-face { font-family: "Space Grotesk"; src: url("fonts/space-grotesk-latin-300-normal.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+    @font-face { font-family: "Space Grotesk"; src: url("fonts/space-grotesk-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+    @font-face { font-family: "Manrope"; src: url("fonts/manrope-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Manrope"; src: url("fonts/manrope-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+    @font-face { font-family: "Plus Jakarta Sans"; src: url("fonts/plus-jakarta-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Plus Jakarta Sans"; src: url("fonts/plus-jakarta-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+    @font-face { font-family: "Plus Jakarta Sans"; src: url("fonts/plus-jakarta-sans-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+
+    :root {
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      /* Di norma filo, nodi e focus usano l'accento; uno stile può separarli */
+      --filo-col: var(--accent); --nodo-on: var(--accent); --focus: var(--accent); --emph-bg: transparent;
+      /* Sistema di spaziatura: una distanza unica tra filo e testo, multipli di una stessa unità tra i blocchi */
+      --gap-filo: 30px;
+      --spazio: 2rem;
+      --margine: clamp(1.25rem, 4vw, 3rem);
+      /* Sistema tipografico: 4 livelli */
+      --t-testo: 1rem;          /* ruolo, descrizioni dei principi */
+      --t-titoletto: clamp(1.3rem, 2.4vw, 1.55rem);   /* titoli dei principi */
+      --t-payoff: clamp(1.45rem, 3.3vw, 2.1rem);
+    }
+
+    /* =========================================================
+       1. PERSONALE — intimo: carta gialla e inchiostro da macchina da scrivere
+       ========================================================= */
+    [data-mood="personale"] {
+      --bg: #ffffff; --fg: #161616; --muted: #535353;
+      --accent: #f2de95; --accent-text: #161616;
+      --filo-col: #161616; --nodo-on: #f2de95; --focus: #161616; --emph-bg: #f2de95;
+      --cta-bg: #f2de95; --cta-fg: #161616;
+      --card: transparent;
+      --font-title: "Courier Prime", "Courier New", monospace; --font-body: "Nunito Sans", system-ui, sans-serif;
+      --w-title: 400; --w-name: 700; --size-name: clamp(2rem, 5.4vw, 3.3rem); --track-name: -.02em;
+      --radius: 4px; --chip-radius: 4px;
+      --filo: 1.75px; --nodo: 5; --angolo-filo: 22; --raggio-ui: 4px;
+      --emph-style: italic;
+      --t-payoff: clamp(1.3rem, 2.7vw, 1.75rem);   /* Courier è largo: un po' più piccolo per restare su due righe */
+    }
+    [data-mood="personale"][data-tema="scuro"] {
+      --bg: #161616; --fg: #f3e9cf; --muted: #c9bd9c;
+      --accent: #f2de95; --accent-text: #f2de95;
+      --filo-col: #f2de95; --nodo-on: #f2de95; --focus: #f2de95; --emph-bg: transparent;
+      --cta-bg: #f2de95; --cta-fg: #161616;
+    }
+
+    /* =========================================================
+       2. PORTFOLIO — design d'alto livello, editoriale, monocromo
+       ========================================================= */
+    [data-mood="portfolio"] {
+      --bg: #f3f3f0; --fg: #0d0d0d; --muted: #55554f;
+      --accent: #0d0d0d; --accent-text: #0d0d0d;
+      --cta-bg: #0d0d0d; --cta-fg: #f3f3f0;
+      --card: transparent;
+      --font-title: "Space Grotesk", system-ui, sans-serif; --font-body: "Manrope", system-ui, sans-serif;
+      --w-title: 300; --w-name: 500; --size-name: clamp(2.6rem, 7vw, 4.6rem); --track-name: -.045em;
+      --radius: 0; --chip-radius: 0;
+      --emph-weight: 500;
+      --filo: 1px; --nodo: 3.5; --angolo-filo: 0; --raggio-ui: 0;
+      --emph-style: normal;
+    }
+    [data-mood="portfolio"][data-tema="scuro"] {
+      --bg: #0c0c0c; --fg: #efeee9; --muted: #a3a29c;
+      --accent: #c8c5bd; --accent-text: #efeee9;   /* grigio perla */
+      --cta-bg: #efeee9; --cta-fg: #0c0c0c;
+    }
+
+    /* =========================================================
+       3. COMMERCIALE — chiaro, deciso, orientato all'azione
+       ========================================================= */
+    [data-mood="commerciale"] {
+      --bg: #ffffff; --fg: #0f172a; --muted: #475569;
+      --accent: #4338ca; --accent-text: #4338ca;
+      --cta-bg: #4338ca; --cta-fg: #ffffff;
+      --card: #eef0ff;
+      --font-title: "Plus Jakarta Sans", system-ui, sans-serif; --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+      --w-title: 800; --w-name: 800; --size-name: clamp(2.3rem, 6vw, 3.6rem); --track-name: -.035em;
+      --radius: 999px; --chip-radius: 999px;
+      --filo: 2.5px; --nodo: 6; --angolo-filo: 22; --raggio-ui: 4px;
+      --emph-style: normal;
+    }
+    [data-mood="commerciale"][data-tema="scuro"] {
+      --bg: #0b1020; --fg: #e8ebf4; --muted: #a6aec3;
+      --accent: #8f96ff; --accent-text: #9aa0ff;
+      --cta-bg: #8f96ff; --cta-fg: #0b1020;
+      --card: #161c35;
+    }
+
+    /* Alto contrasto: sovrascrive i colori, rispettando chiaro/scuro */
+    [data-contrast="alto"] {
+      --bg: #ffffff; --fg: #000000; --muted: #000000; --accent: #0033a0; --accent-text: #0033a0;
+      --cta-bg: #0033a0; --cta-fg: #ffffff; --card: transparent;
+      --filo-col: #0033a0; --nodo-on: #0033a0; --focus: #0033a0; --emph-bg: transparent;
+    }
+    [data-contrast="alto"][data-tema="scuro"] {
+      --bg: #000000; --fg: #ffffff; --muted: #ffffff; --accent: #ffe600; --accent-text: #ffe600;
+      --cta-bg: #ffe600; --cta-fg: #000000; --card: transparent;
+      --filo-col: #ffe600; --nodo-on: #ffe600; --focus: #ffe600; --emph-bg: transparent;
+    }
+    [data-testo="grande"] { font-size: 125%; }
+
+    /* Angolo animabile per il "filo di luce" del Portfolio */
+    @property --cta-angolo { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+    @keyframes cta-orbita { to { --cta-angolo: 360deg; } }
+
+    /* ===== Base ===== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+    body { overflow-x: clip; }
+    [data-tema="scuro"] { color-scheme: dark; }
     body {
       margin: 0;
       min-height: 100vh;
+      min-height: 100svh;
       display: grid;
-      place-items: center;
-      font-family: system-ui, sans-serif;
-      background: #f5f3ef;
-      color: #1a1a1a;
-      text-align: center;
+      grid-template-rows: auto 1fr auto;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      transition: background-color .4s ease, color .4s ease;
     }
-    h1 { font-size: clamp(2rem, 6vw, 4rem); margin: 0; }
-    p { font-size: 1.125rem; }
+
+    /* ===== La firma: il focus da tastiera ===== */
+    :focus { outline: none; }
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 4px;
+      border-radius: var(--raggio-ui);
+      box-shadow: 0 0 0 9px color-mix(in srgb, var(--focus) 18%, transparent);
+    }
+
+    /* ===== Barra di personalizzazione: allineata alla colonna del contenuto ===== */
+    .tools {
+      width: min(100%, 54rem); margin: 0 auto;
+      padding: 1.25rem calc(var(--margine) + var(--gap-filo)) .5rem;
+      display: grid; grid-template-columns: 1fr; justify-items: start; align-items: center;
+      gap: .5rem;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: .875rem;
+    }
+    .tools-frase { grid-column: 1 / -1; margin: 0 0 .25rem; color: var(--muted); }
+    .mood { display: flex; flex-wrap: wrap; gap: .25rem; }
+    .toggles { display: flex; flex-wrap: wrap; gap: .25rem; }
+    .chip {
+      position: relative;
+      display: inline-flex; align-items: center;
+      min-height: 44px; padding: 0 .9rem;
+      border: 1.5px solid var(--muted);
+      border-radius: var(--chip-radius);
+      background: transparent; color: var(--fg);
+      font: inherit; cursor: pointer; white-space: nowrap;
+      transition: background-color .2s, color .2s, border-color .2s;
+    }
+    .chip:hover { border-color: var(--fg); }
+    /* Centratura ottica del testo nei pulsanti: la riga si riduce all'altezza delle maiuscole */
+    .personalizza-testo { text-box: trim-both cap alphabetic; }
+    [data-mood="commerciale"] .chip { padding: 0 1.15rem; }
+
+    /* Interruttori on/off della leggibilità */
+    .toggles { gap: .25rem 1.25rem; }
+    .switch {
+      display: inline-flex; align-items: center; gap: .6rem;
+      min-height: 44px; padding: 0; border: 0; background: none;
+      color: var(--fg); font: inherit; cursor: pointer;
+    }
+    .switch-traccia {
+      position: relative; flex: none;
+      width: 2.5rem; height: 1.5rem;
+      border: 1.5px solid var(--muted); border-radius: var(--switch-r, 999px);
+      background: transparent;
+      transition: background-color .2s, border-color .2s;
+    }
+    .switch-levetta {
+      position: absolute; top: 50%; left: 3px;
+      width: calc(1.5rem - 9px); height: calc(1.5rem - 9px);
+      border-radius: var(--switch-r, 999px);
+      background: var(--muted);
+      transform: translateY(-50%);
+      transition: left .2s ease, background-color .2s;
+    }
+    .switch:hover .switch-traccia { border-color: var(--fg); }
+    .switch[aria-checked="true"] .switch-traccia { background: var(--fg); border-color: var(--fg); }
+    .switch[aria-checked="true"] .switch-levetta { left: calc(100% - 3px - (1.5rem - 9px)); background: var(--bg); }
+    [data-mood="portfolio"] { --switch-r: 0; }
+    [data-mood="personale"] { --switch-r: 999px; }
+    .mood input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .mood input:focus-visible + .chip { outline: 3px solid var(--focus); outline-offset: 4px; }
+    .mood input:checked + .chip { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+    /* Su schermi medi e grandi il pannello non fa da contenitore: i suoi figli stanno nella griglia */
+    .tools-pannello { display: contents; }
+    .personalizza, .tools-etichetta { display: none; }
+    .personalizza { gap: .5rem; justify-self: start; }
+    .personalizza svg { flex: none; }
+    .personalizza[aria-expanded="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+    /* Mobile: un solo pulsante che apre il pannello delle opzioni */
+    @media (max-width: 40rem) {
+      .personalizza { display: inline-flex; }
+      .tools-pannello {
+        display: none;
+        margin-top: .5rem; padding: 1rem;
+        border: 1.5px solid var(--muted); border-radius: min(var(--chip-radius), 14px);
+      }
+      .tools.aperto .tools-pannello { display: grid; gap: .6rem; }
+      .tools-etichetta { display: block; margin-top: .4rem; color: var(--muted); }
+      .chip { padding: 0 .75rem; }
+    }
+
+    /* ===== Contenuto ===== */
+    main {
+      position: relative;
+      align-self: center;
+      width: min(100%, 54rem);
+      margin: 0 auto;
+      padding: 1rem calc(var(--margine) + var(--gap-filo)) var(--spazio) calc(var(--margine) + var(--gap-filo));
+    }
+    h1 {
+      margin: 0;
+      font-family: var(--font-title);
+      font-weight: var(--w-name);
+      font-size: var(--size-name);
+      line-height: 1;
+      letter-spacing: var(--track-name);
+    }
+    /* Ruolo e descrizioni dei principi: stesso identico stile */
+    .ruolo, .principi span {
+      font-family: var(--font-body); font-size: var(--t-testo); line-height: 1.55;
+      color: var(--muted); font-weight: 400; letter-spacing: normal; text-transform: none;
+    }
+    .ruolo { margin: .75rem 0 0; }
+    .payoff {
+      margin: var(--spazio) 0 calc(var(--spazio) * 2);
+      font-family: var(--font-title);
+      font-weight: var(--w-title);
+      font-size: var(--t-payoff);
+      line-height: 1.25;
+      letter-spacing: -.01em;
+      text-wrap: balance;
+    }
+    .payoff .tutti {
+      color: var(--accent-text); font-style: var(--emph-style); font-weight: var(--emph-weight, inherit);
+      background: var(--emph-bg); padding: 0 .15em; margin-left: -.15em;
+      -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    }
+
+    .principi {
+      list-style: none; margin: 0 0 calc(var(--spazio) * 2); padding: 0;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+      gap: var(--spazio) calc(var(--spazio) * 1.25);
+      counter-reset: principio;
+    }
+    .principi li { counter-increment: principio; }
+    .principi strong {
+      display: block; font-family: var(--font-title); font-weight: var(--w-title);
+      font-size: var(--t-titoletto); line-height: 1.25; margin-bottom: .35rem;
+    }
+    .principi span { display: block; }
+
+    .cta {
+      display: inline-flex; align-items: center; gap: .6rem;
+      min-height: 48px; padding: 0 1.5rem;
+      background: var(--cta-bg); color: var(--cta-fg);
+      border-radius: var(--radius);
+      font-weight: 600; text-decoration: none;
+      transition: background-color .3s ease, color .3s ease;
+    }
+    .cta span[aria-hidden] { transition: transform .2s ease; }
+    .cta:hover span[aria-hidden], .cta:focus-visible span[aria-hidden] { transform: translateX(4px); }
+
+    /* --- Dettagli per stile --- */
+    /* Personale: principi in corsivo, tutto morbido */
+    [data-mood="personale"] .principi strong { font-weight: 700; letter-spacing: -.01em; }
+    /* Personale: pulsante come quello di deboralambruschini.it */
+    [data-mood="personale"] .cta {
+      --btn-ink: #161616; --btn-paper: #ffffff;
+      min-height: 44px; padding: 10px 22px;
+      background: var(--btn-paper); color: var(--btn-ink);
+      border: 2px solid var(--btn-ink); border-radius: 5px;
+      font-family: "Open Sans", system-ui, sans-serif; font-size: 14px; font-weight: 700;
+      text-transform: uppercase;
+      transition: background-color .2s ease-in-out, color .2s ease-in-out;
+    }
+    [data-mood="personale"] .cta span[aria-hidden] { display: none; }
+    [data-mood="personale"] .cta:hover { background: var(--btn-ink); color: var(--btn-paper); }
+    [data-mood="personale"][data-tema="scuro"] .cta { --btn-ink: #f2de95; --btn-paper: #161616; }
+    [data-mood="personale"][data-contrast="alto"] .cta { --btn-ink: var(--fg); --btn-paper: var(--bg); }
+    [data-mood="personale"] .payoff { letter-spacing: -.03em; text-wrap: pretty; }
+
+    /* Portfolio: ruolo e principi in maiuscoletto con numerazione editoriale */
+    [data-mood="portfolio"] .principi strong { font-weight: 500; letter-spacing: -.02em; }
+    [data-mood="portfolio"] .payoff { letter-spacing: -.025em; }
+    [data-mood="portfolio"] .principi strong::before {
+      content: counter(principio, decimal-leading-zero);
+      display: block; margin-bottom: .35rem;
+      font-family: var(--font-body); font-size: .72rem; letter-spacing: .14em; color: var(--muted);
+    }
+    /* Portfolio: CTA "filo di luce" (come su martacasarin.com).
+       Senza JS il segmento di luce gira lungo il bordo; con JS segue il cursore. */
+    [data-mood="portfolio"] .cta {
+      --luce-colore: #ffffff;
+      --luce-raggio: 8rem;              /* quanto si estende (sfuma) la luce lungo il bordo */
+      --cta-bordo: var(--fg);
+      position: relative; overflow: visible; isolation: isolate;
+      background: transparent; color: var(--fg);
+      padding: 0 1.4rem; border: 1px solid var(--cta-bordo); border-radius: 0;
+      font-weight: 600; letter-spacing: .04em;
+    }
+    [data-mood="portfolio"][data-tema="scuro"] .cta { --cta-bordo: #8a8984; --luce-colore: #ffffff; }
+    [data-mood="portfolio"] .cta::after {
+      content: ""; position: absolute; inset: -1px; padding: 1px; border-radius: 0;
+      background: conic-gradient(from var(--cta-angolo), transparent 0 55%, var(--luce-colore) 77.5%, transparent 100%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+              mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+              mask-composite: exclude;
+      opacity: 0; transition: opacity .4s ease;
+      animation: cta-orbita 2.4s linear infinite paused;
+      pointer-events: none;
+    }
+    /* Con JS: la luce è centrata sul cursore */
+    [data-mood="portfolio"] .cta[data-luce]::after {
+      background: radial-gradient(var(--luce-raggio) circle at var(--cta-x, 50%) var(--cta-y, 50%), var(--luce-colore), transparent 100%);
+      animation: none;
+    }
+    /* Con JS ma da tastiera (niente cursore): torna il filo che gira */
+    [data-mood="portfolio"] .cta[data-luce]:focus-visible:not(:hover)::after {
+      background: conic-gradient(from var(--cta-angolo), transparent 0 55%, var(--luce-colore) 77.5%, transparent 100%);
+      animation: cta-orbita 2.4s linear infinite;
+    }
+    /* Accensione in hover / focus */
+    [data-mood="portfolio"] .cta:hover::after,
+    [data-mood="portfolio"] .cta:focus-visible::after { opacity: 1; animation-play-state: running; }
+    [data-mood="portfolio"][data-contrast="alto"] .cta { border-width: 2px; }
+
+    /* Commerciale: principi in schede, pulsante deciso */
+    [data-mood="commerciale"] .principi li { background: var(--card); border-radius: 18px; padding: 1rem 1.15rem 1.1rem; }
+    [data-mood="commerciale"][data-contrast="alto"] .principi li { border: 2px solid var(--fg); }
+    [data-mood="commerciale"] .cta { min-height: 54px; padding: 0 1.8rem; font-weight: 800; box-shadow: 0 8px 24px color-mix(in srgb, var(--cta-bg) 30%, transparent); }
+
+    /* ===== Il filo: collega gli elementi nell'ordine di lettura ===== */
+    .filo {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      overflow: visible; pointer-events: none;
+    }
+    .filo path {
+      fill: none; stroke: var(--filo-col); stroke-width: var(--filo);
+      stroke-linecap: round; stroke-linejoin: round;
+      transition: stroke .4s ease, stroke-width .3s ease;
+    }
+    .filo .nodo {
+      fill: var(--bg); stroke: var(--filo-col); stroke-width: var(--filo);
+      transform-box: fill-box; transform-origin: center;
+      transition: fill .35s ease, transform .3s ease, stroke .4s ease;
+    }
+    .filo .nodo.raggiunto { fill: var(--nodo-on); }
+    [data-mood="portfolio"] .filo path { stroke-linecap: square; stroke-linejoin: miter; }
+    .filo .nodo.attivo { transform: scale(1.6); }
+
+    /* Comparsa progressiva: solo se il JS è attivo e il movimento è consentito */
+    .anima [data-tappa] { opacity: 0; transform: translateY(6px); transition: opacity .6s ease, transform .6s ease; }
+    .anima [data-tappa].visto,
+    .anima [data-tappa]:focus-within { opacity: 1; transform: none; }
+
+    footer {
+      width: min(100%, 54rem);
+      margin: 0 auto;
+      padding: 1rem calc(var(--margine) + var(--gap-filo)) var(--spazio) calc(var(--margine) + var(--gap-filo));
+      font-size: .9rem; color: var(--muted);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem 2rem;
+    }
+    footer p { margin: 0; }
+    .social {
+      display: inline-flex; align-items: center; min-height: 44px;
+      color: var(--fg); font-weight: 600; font-size: .9rem;
+      text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em;
+    }
+    .social:hover { text-decoration-thickness: 2px; }
+    kbd {
+      font-family: var(--mono); font-size: .85em;
+      padding: .1em .45em; border: 1px solid currentColor; border-radius: var(--raggio-ui);
+    }
+
+    @media (forced-colors: active) {
+      .filo path { stroke: CanvasText; }
+      .filo .nodo { stroke: CanvasText; fill: Canvas; }
+      .filo .nodo.raggiunto { fill: CanvasText; }
+      .cta, .chip { border: 2px solid ButtonText; }
+      .switch-traccia { border: 2px solid ButtonText; }
+      .switch-levetta { background: ButtonText; }
+      .switch[aria-checked="true"] .switch-traccia { background: Highlight; forced-color-adjust: none; }
+      .switch[aria-checked="true"] .switch-levetta { background: HighlightText; forced-color-adjust: none; }
+      .mood input:checked + .chip { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+      :focus-visible { outline: 3px solid Highlight; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <h1>Arianna Giordano</h1>
-    <p>Sito in costruzione</p>
+
+  <header class="tools" aria-label="Personalizza la pagina">
+    <p class="tools-frase" id="frase-stili">Un sito può essere raccontato in tanti modi diversi. Provane alcuni:</p>
+    <button type="button" class="chip personalizza" aria-expanded="false" aria-controls="pannello-opzioni">
+      <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="5" cy="4" r="1.6" fill="currentColor"/><circle cx="11" cy="8" r="1.6" fill="currentColor"/><circle cx="7" cy="12" r="1.6" fill="currentColor"/></svg>
+      <span class="personalizza-testo">Personalizza</span>
+    </button>
+    <div class="tools-pannello" id="pannello-opzioni">
+    <div class="mood" role="radiogroup" aria-labelledby="frase-stili">
+      <label><input type="radio" name="mood" value="personale" checked><span class="chip">Personale</span></label>
+      <label><input type="radio" name="mood" value="portfolio"><span class="chip">Portfolio</span></label>
+      <label><input type="radio" name="mood" value="commerciale"><span class="chip">Commerciale</span></label>
+    </div>
+    <span class="tools-etichetta" id="titolo-leggibilita">Leggibilità</span>
+    <div class="toggles" role="group" aria-labelledby="titolo-leggibilita">
+      <button type="button" class="switch" id="scuro" role="switch" aria-checked="false"><span class="switch-testo">Tema scuro</span><span class="switch-traccia" aria-hidden="true"><span class="switch-levetta"></span></span></button>
+      <button type="button" class="switch" id="contrasto" role="switch" aria-checked="false"><span class="switch-testo">Alto contrasto</span><span class="switch-traccia" aria-hidden="true"><span class="switch-levetta"></span></span></button>
+      <button type="button" class="switch" id="testo" role="switch" aria-checked="false"><span class="switch-testo">Testo grande</span><span class="switch-traccia" aria-hidden="true"><span class="switch-levetta"></span></span></button>
+    </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <svg class="filo" aria-hidden="true" focusable="false"><path d=""/></svg>
+
+    <div data-tappa>
+      <h1>Arianna Giordano</h1>
+      <p class="ruolo">UX/UI design e sviluppo WordPress</p>
+    </div>
+
+    <p class="payoff" data-tappa>Il tuo sito deve parlare con la tua voce.<br><span class="tutti">Troviamola insieme.</span></p>
+
+    <ul class="principi">
+      <li data-tappa><strong>Ascolto</strong><span>il tuo settore, i tuoi obiettivi</span></li>
+      <li data-tappa><strong>Usabilità</strong><span>semplice da usare, bello da vedere</span></li>
+      <li data-tappa><strong>Accessibilità</strong><span>per tutte le persone</span></li>
+    </ul>
+
+    <div data-tappa>
+      <a class="cta" href="mailto:arigiordano@gmail.com">Raccontami il tuo progetto <span aria-hidden="true">→</span></a>
+    </div>
   </main>
+
+  <footer>
+    <p>Questo sito si usa anche solo con la tastiera: prova il tasto <kbd>Tab</kbd>.</p>
+    <a class="social" href="https://www.linkedin.com/in/arianna-giordano/" data-tappa>LinkedIn</a>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var store = {
+        get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+        set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+      };
+
+      /* ---------- Il filo ---------- */
+      var main = document.getElementById('main');
+      var svg = main.querySelector('.filo');
+      var path = svg.querySelector('path');
+      var tappe = Array.prototype.slice.call(document.querySelectorAll('main [data-tappa], footer [data-tappa]'));
+      var nodi = [];
+      var lunghezze = [];
+      var riduci = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var finito = riduci;
+      if (!riduci) root.classList.add('anima');
+
+      function rect(el) {
+        var m = main.getBoundingClientRect(), r = el.getBoundingClientRect();
+        return { l: r.left - m.left, t: r.top - m.top, r: r.right - m.left, b: r.bottom - m.top };
+      }
+      // Centro verticale della prima riga di testo dell'elemento
+      function primaRiga(el) {
+        var target = (el.tagName === 'DIV' || el.tagName === 'LI') ? el.firstElementChild : el;
+        var r = rect(target);
+        var lh = parseFloat(getComputedStyle(target).lineHeight) || (r.b - r.t);
+        return r.t + Math.min(lh, r.b - r.t) / 2;
+      }
+
+      // Costruisce la lista di punti: il filo scorre nel margine sinistro,
+      // e se i tre principi sono affiancati li "avvolge" con un anello.
+      function puntiPercorso() {
+        var gap = parseFloat(getComputedStyle(root).getPropertyValue('--gap-filo')) || 30;
+        var G = rect(tappe[0]).l - gap;
+        var li = tappe.slice(2, 5).map(rect);
+        var social = rect(tappe[6]);
+        // Verticale di destra: stessa distanza dal contenuto della verticale di sinistra
+        var D = Math.max(li[0].r, li[1].r, li[2].r, social.r) + gap;
+        var inRiga = Math.abs(li[0].t - li[2].t) < 4;
+        var pts = [];
+        var cta = rect(tappe[5].querySelector('.cta'));
+        var ctaCentro = (cta.t + cta.b) / 2;
+        var sotto = Math.max(li[0].b, li[1].b, li[2].b);
+        // Distanza uguale sopra e sotto ogni blocco "incorniciato" dal filo
+        var g = inRiga ? (cta.t - sotto) / 2 : gap;
+        var y0 = primaRiga(tappe[0]);
+        var m = main.getBoundingClientRect();
+        var fuoriSx = -m.left - 12;                                        // bordo sinistro dello schermo
+        var fuoriDx = document.documentElement.clientWidth - m.left + 12;  // bordo destro dello schermo
+        var barra = document.querySelector('.tools').getBoundingClientRect().bottom - m.top;
+        var entra = Math.max(barra + 22, y0 - 110);
+        // Prima: il filo arriva da fuori schermo, a sinistra, e scende verso il nome
+        pts.push({ x: fuoriSx, y: entra });
+        pts.push({ x: G, y: entra, angolo: true, ampio: true });
+        pts.push({ x: G, y: y0, nodo: 0 });
+        pts.push({ x: G, y: primaRiga(tappe[1]), nodo: 1 });
+        if (inRiga) {
+          var rail = li[0].t - g;
+          var giu = sotto + g;            // = cta.t - g: la linea sta a metà tra principi e pulsante
+          var destra = D;
+          pts.push({ x: G, y: rail, angolo: true });
+          pts.push({ x: li[0].l, y: rail, nodo: 2 });
+          pts.push({ x: li[1].l, y: rail, nodo: 3 });
+          pts.push({ x: li[2].l, y: rail, nodo: 4 });
+          pts.push({ x: destra, y: rail, angolo: true });
+          pts.push({ x: destra, y: giu, angolo: true });
+          pts.push({ x: G, y: giu, angolo: true });
+        } else {
+          pts.push({ x: G, y: primaRiga(tappe[2]), nodo: 2 });
+          pts.push({ x: G, y: primaRiga(tappe[3]), nodo: 3 });
+          pts.push({ x: G, y: primaRiga(tappe[4]), nodo: 4 });
+        }
+        pts.push({ x: G, y: ctaCentro, nodo: 5 });   // nodo al centro del pulsante
+        // Dopo: scende sotto il pulsante, va verso destra fino a LinkedIn,
+        // poi curva verso il basso ed esce dal fondo della pagina
+        var piede = document.querySelector('footer').getBoundingClientRect().top - m.top;
+        var esce = inRiga ? cta.b + g : cta.b + Math.max(14, Math.min(44, (piede - cta.b) / 2));
+        var ys = (social.t + social.b) / 2;
+        var xs = (social.l - G > 40) ? D : G;   // LinkedIn a destra: il filo scende sulla verticale di destra
+        var fondo = document.documentElement.scrollHeight - (m.top + window.scrollY) + 12;
+        if (xs > G) {
+          pts.push({ x: G, y: esce, angolo: true, ampio: true });
+          pts.push({ x: xs, y: esce, angolo: true, ampio: true });
+        }
+        pts.push({ x: xs, y: ys, nodo: 6 });
+        pts.push({ x: xs, y: fondo });
+        return pts;
+      }
+
+      function disegnaPercorso() {
+        var pts = puntiPercorso();
+        var stile = getComputedStyle(root);
+        var R = parseFloat(stile.getPropertyValue('--angolo-filo')); // raggio degli angoli
+        if (isNaN(R)) R = 22;
+        var dim = parseFloat(stile.getPropertyValue('--nodo')) || 5;
+        var quadrati = root.getAttribute('data-mood') === 'portfolio';
+        var d = 'M ' + pts[0].x + ' ' + pts[0].y;
+        lunghezze = [];
+        var posNodi = [];
+        for (var i = 1; i < pts.length; i++) {
+          var p = pts[i];
+          if (p.angolo && i < pts.length - 1) {
+            var a = pts[i - 1], b = pts[i + 1];
+            var l1 = Math.hypot(p.x - a.x, p.y - a.y), l2 = Math.hypot(b.x - p.x, b.y - p.y);
+            var r = Math.min(R > 0 && p.ampio ? R * 2.5 : R, l1 / 2, l2 / 2);
+            if (r <= 0) { d += ' L ' + p.x + ' ' + p.y; continue; }
+            var x1 = p.x - (p.x - a.x) / l1 * r, y1 = p.y - (p.y - a.y) / l1 * r;
+            var x2 = p.x + (b.x - p.x) / l2 * r, y2 = p.y + (b.y - p.y) / l2 * r;
+            d += ' L ' + x1 + ' ' + y1 + ' Q ' + p.x + ' ' + p.y + ' ' + x2 + ' ' + y2;
+          } else {
+            d += ' L ' + p.x + ' ' + p.y;
+          }
+          if (p.nodo !== undefined) {
+            path.setAttribute('d', d);
+            lunghezze[p.nodo] = path.getTotalLength();
+            posNodi[p.nodo] = p;
+          }
+        }
+        path.setAttribute('d', d);
+        nodi.forEach(function (n) { n.remove(); });
+        nodi = posNodi.map(function (p) {
+          var c;
+          if (quadrati) {
+            c = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            c.setAttribute('x', p.x - dim); c.setAttribute('y', p.y - dim);
+            c.setAttribute('width', dim * 2); c.setAttribute('height', dim * 2);
+          } else {
+            c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            c.setAttribute('cx', p.x); c.setAttribute('cy', p.y); c.setAttribute('r', dim);
+          }
+          c.setAttribute('class', 'nodo');
+          svg.appendChild(c);
+          return c;
+        });
+        var tot = path.getTotalLength();
+        path.style.strokeDasharray = tot;
+        if (finito) {
+          path.style.strokeDashoffset = 0;
+          nodi.forEach(function (n) { n.classList.add('raggiunto'); });
+        } else {
+          path.style.strokeDashoffset = tot;
+        }
+        return tot;
+      }
+
+      function anima() {
+        var tot = disegnaPercorso();
+        if (finito) { tappe.forEach(function (t) { t.classList.add('visto'); }); return; }
+        var durata = 3400, inizio = null;
+        function passo(ts) {
+          if (!inizio) inizio = ts;
+          var t = Math.min((ts - inizio) / durata, 1);
+          var e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+          var fatto = tot * e;
+          path.style.strokeDashoffset = tot - fatto;
+          lunghezze.forEach(function (l, i) {
+            if (fatto >= l - 1) { tappe[i].classList.add('visto'); nodi[i] && nodi[i].classList.add('raggiunto'); }
+          });
+          if (t < 1) requestAnimationFrame(passo);
+          else { finito = true; disegnaPercorso(); }
+        }
+        requestAnimationFrame(passo);
+      }
+
+      // Il nodo si accende quando l'elemento ha il focus o il mouse sopra
+      tappe.forEach(function (t, i) {
+        function on() { nodi[i] && nodi[i].classList.add('attivo'); }
+        function off() { nodi[i] && nodi[i].classList.remove('attivo'); }
+        t.addEventListener('mouseenter', on); t.addEventListener('mouseleave', off);
+        t.addEventListener('focusin', on); t.addEventListener('focusout', off);
+      });
+
+      // Ridisegna se cambiano dimensioni, testo o stile
+      var timer;
+      function ricalcola() { clearTimeout(timer); timer = setTimeout(function () { if (finito) disegnaPercorso(); }, 60); }
+      if ('ResizeObserver' in window) new ResizeObserver(ricalcola).observe(main);
+      window.addEventListener('resize', ricalcola);
+      if (document.fonts) document.fonts.addEventListener('loadingdone', ricalcola);
+
+      /* ---------- CTA "filo di luce": la luce segue il cursore ---------- */
+      var cta = document.querySelector('.cta');
+      cta.setAttribute('data-luce', '');
+      cta.addEventListener('pointermove', function (e) {
+        var r = cta.getBoundingClientRect();
+        cta.style.setProperty('--cta-x', (e.clientX - r.left) + 'px');
+        cta.style.setProperty('--cta-y', (e.clientY - r.top) + 'px');
+      });
+
+      /* ---------- Mobile: pulsante "Personalizza" ---------- */
+      var barra = document.querySelector('.tools');
+      var apri = barra.querySelector('.personalizza');
+      function pannello(aperto, rimettiFocus) {
+        barra.classList.toggle('aperto', aperto);
+        apri.setAttribute('aria-expanded', aperto ? 'true' : 'false');
+        if (!aperto && rimettiFocus) apri.focus();
+        ricalcola();
+      }
+      apri.addEventListener('click', function () { pannello(apri.getAttribute('aria-expanded') !== 'true'); });
+      barra.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && barra.classList.contains('aperto')) pannello(false, true);
+      });
+
+      /* ---------- Stile (mood) ---------- */
+      var radios = document.querySelectorAll('input[name="mood"]');
+      var savedMood = store.get('mood');
+      radios.forEach(function (r) {
+        if (savedMood && r.value === savedMood) { r.checked = true; root.setAttribute('data-mood', savedMood); }
+        r.addEventListener('change', function () {
+          if (r.checked) { root.setAttribute('data-mood', r.value); store.set('mood', r.value); ricalcola(); }
+        });
+      });
+
+      /* ---------- Alto contrasto, testo grande ---------- */
+      function toggle(btn, attr, on, predefinito) {
+        function apply(state, salva) {
+          btn.setAttribute('aria-checked', state ? 'true' : 'false');
+          if (state) root.setAttribute('data-' + attr, on); else root.removeAttribute('data-' + attr);
+          if (salva) store.set(attr, state ? on : 'no');
+          ricalcola();
+        }
+        var salvato = store.get(attr);
+        apply(salvato ? salvato === on : !!predefinito, false);
+        btn.addEventListener('click', function () { apply(btn.getAttribute('aria-checked') !== 'true', true); });
+      }
+      var sistemaScuro = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      toggle(document.getElementById('scuro'), 'tema', 'scuro', sistemaScuro);
+      toggle(document.getElementById('contrasto'), 'contrast', 'alto');
+      toggle(document.getElementById('testo'), 'testo', 'grande');
+
+      // Parte dopo il caricamento dei font, così le posizioni sono quelle giuste
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(anima); else window.addEventListener('load', anima);
+    })();
+  </script>
 </body>
 </html>
