@@ -200,9 +200,8 @@
     .switch[aria-checked="true"] .switch-levetta { left: calc(100% - 3px - (1.5rem - 9px)); background: var(--bg); }
     [data-mood="portfolio"] { --switch-r: 0; }
     [data-mood="personale"] { --switch-r: 999px; }
-    .mood input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-    .mood input:focus-visible + .chip { outline: 3px solid var(--focus); outline-offset: 4px; }
-    .mood input:checked + .chip { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+    .chip:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+    .mood .chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
     /* Su schermi medi e grandi il pannello non fa da contenitore: i suoi figli stanno nella griglia */
     .tools-pannello { display: contents; }
     .personalizza, .tools-etichetta { display: none; }
@@ -243,7 +242,10 @@
       font-family: var(--font-body); font-size: var(--t-testo); line-height: 1.55;
       color: var(--muted); font-weight: 400; letter-spacing: normal; text-transform: none;
     }
-    .ruolo { margin: .75rem 0 0; }
+    .ruolo { margin: var(--ruolo-mt, .75rem) 0 0; }
+    /* Courier Prime e Space Grotesk hanno più spazio sotto la linea di base: avviciniamo il ruolo al nome */
+    [data-mood="personale"] { --ruolo-mt: 0; }
+    [data-mood="portfolio"] { --ruolo-mt: .125rem; }
     .payoff {
       margin: var(--spazio) 0 calc(var(--spazio) * 2);
       font-family: var(--font-title);
@@ -405,7 +407,7 @@
       .switch-levetta { background: ButtonText; }
       .switch[aria-checked="true"] .switch-traccia { background: Highlight; forced-color-adjust: none; }
       .switch[aria-checked="true"] .switch-levetta { background: HighlightText; forced-color-adjust: none; }
-      .mood input:checked + .chip { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+      .mood .chip[aria-pressed="true"] { background: Highlight; color: HighlightText; forced-color-adjust: none; }
       :focus-visible { outline: 3px solid Highlight; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -422,10 +424,10 @@
       <span class="personalizza-testo">Personalizza</span>
     </button>
     <div class="tools-pannello" id="pannello-opzioni">
-    <div class="mood" role="radiogroup" aria-labelledby="frase-stili">
-      <label><input type="radio" name="mood" value="personale" checked><span class="chip">Personale</span></label>
-      <label><input type="radio" name="mood" value="portfolio"><span class="chip">Design</span></label>
-      <label><input type="radio" name="mood" value="commerciale"><span class="chip">Tech</span></label>
+    <div class="mood" role="group" aria-labelledby="frase-stili">
+      <button type="button" class="chip" data-valore="personale" aria-pressed="true">Personale</button>
+      <button type="button" class="chip" data-valore="portfolio" aria-pressed="false">Design</button>
+      <button type="button" class="chip" data-valore="commerciale" aria-pressed="false">Tech</button>
     </div>
     <span class="tools-etichetta" id="titolo-leggibilita">Leggibilità</span>
     <div class="toggles" role="group" aria-labelledby="titolo-leggibilita">
@@ -667,13 +669,25 @@
       });
 
       /* ---------- Stile (mood) ---------- */
-      var radios = document.querySelectorAll('input[name="mood"]');
-      var savedMood = store.get('mood');
-      radios.forEach(function (r) {
-        if (savedMood && r.value === savedMood) { r.checked = true; root.setAttribute('data-mood', savedMood); }
-        r.addEventListener('change', function () {
-          if (r.checked) { root.setAttribute('data-mood', r.value); store.set('mood', r.value); ricalcola(); }
+      /* Pulsanti a scelta singola: ognuno è raggiungibile con Tab,
+         lo stato attivo è annunciato da aria-pressed. */
+      var stili = document.querySelectorAll('.mood .chip');
+      function scegliStile(valore, salva) {
+        var valido = false;
+        stili.forEach(function (b) {
+          var on = b.getAttribute('data-valore') === valore;
+          if (on) valido = true;
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
+        if (!valido) return;
+        root.setAttribute('data-mood', valore);
+        if (salva) store.set('mood', valore);
+        ricalcola();
+      }
+      var savedMood = store.get('mood');
+      if (savedMood) scegliStile(savedMood, false);
+      stili.forEach(function (b) {
+        b.addEventListener('click', function () { scegliStile(b.getAttribute('data-valore'), true); });
       });
 
       /* ---------- Alto contrasto, testo grande ---------- */
