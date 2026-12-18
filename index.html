@@ -324,8 +324,14 @@
       font-weight: 600; letter-spacing: .04em;
     }
     [data-mood="portfolio"][data-tema="scuro"] .cta { --cta-bordo: #8a8984; --luce-colore: #ffffff; }
-    [data-mood="portfolio"] .cta::after {
-      content: ""; position: absolute; inset: -1px; padding: 1px; border-radius: 0;
+    /* Lo stesso filo di luce sui pulsanti dei tre stili */
+    [data-mood="portfolio"] .mood .chip {
+      --luce-colore: #ffffff; --luce-raggio: 5rem; --luce-bordo: 1.5px;
+      isolation: isolate;
+    }
+    [data-mood="portfolio"] .cta::after,
+    [data-mood="portfolio"] .mood .chip::after {
+      content: ""; position: absolute; inset: calc(-1 * var(--luce-bordo, 1px)); padding: var(--luce-bordo, 1px); border-radius: 0;
       background: conic-gradient(from var(--cta-angolo), transparent 0 55%, var(--luce-colore) 77.5%, transparent 100%);
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
       -webkit-mask-composite: xor;
@@ -336,18 +342,22 @@
       pointer-events: none;
     }
     /* Con JS: la luce è centrata sul cursore */
-    [data-mood="portfolio"] .cta[data-luce]::after {
+    [data-mood="portfolio"] .cta[data-luce]::after,
+    [data-mood="portfolio"] .mood .chip[data-luce]::after {
       background: radial-gradient(var(--luce-raggio) circle at var(--cta-x, 50%) var(--cta-y, 50%), var(--luce-colore), transparent 100%);
       animation: none;
     }
     /* Con JS ma da tastiera (niente cursore): torna il filo che gira */
-    [data-mood="portfolio"] .cta[data-luce]:focus-visible:not(:hover)::after {
+    [data-mood="portfolio"] .cta[data-luce]:focus-visible:not(:hover)::after,
+    [data-mood="portfolio"] .mood .chip[data-luce]:focus-visible:not(:hover)::after {
       background: conic-gradient(from var(--cta-angolo), transparent 0 55%, var(--luce-colore) 77.5%, transparent 100%);
       animation: cta-orbita 2.4s linear infinite;
     }
     /* Accensione in hover / focus */
     [data-mood="portfolio"] .cta:hover::after,
-    [data-mood="portfolio"] .cta:focus-visible::after { opacity: 1; animation-play-state: running; }
+    [data-mood="portfolio"] .cta:focus-visible::after,
+    [data-mood="portfolio"] .mood .chip:hover::after,
+    [data-mood="portfolio"] .mood .chip:focus-visible::after { opacity: 1; animation-play-state: running; }
     [data-mood="portfolio"][data-contrast="alto"] .cta { border-width: 2px; }
 
     /* Commerciale: principi in schede, pulsante deciso */
@@ -404,6 +414,7 @@
       .switch-levetta { background: ButtonText; }
       .switch[aria-checked="true"] .switch-traccia { background: Highlight; forced-color-adjust: none; }
       .switch[aria-checked="true"] .switch-levetta { background: HighlightText; forced-color-adjust: none; }
+      .cta::after, .chip::after { display: none; }
       .mood .chip[aria-pressed="true"] { background: Highlight; color: HighlightText; forced-color-adjust: none; }
       :focus-visible { outline: 3px solid Highlight; }
     }
@@ -641,13 +652,15 @@
       window.addEventListener('resize', ricalcola);
       if (document.fonts) document.fonts.addEventListener('loadingdone', ricalcola);
 
-      /* ---------- CTA "filo di luce": la luce segue il cursore ---------- */
-      var cta = document.querySelector('.cta');
-      cta.setAttribute('data-luce', '');
-      cta.addEventListener('pointermove', function (e) {
-        var r = cta.getBoundingClientRect();
-        cta.style.setProperty('--cta-x', (e.clientX - r.left) + 'px');
-        cta.style.setProperty('--cta-y', (e.clientY - r.top) + 'px');
+      /* ---------- "Filo di luce" (stile Design): la luce segue il cursore,
+         sulla CTA e sui pulsanti dei tre stili ---------- */
+      document.querySelectorAll('.cta, .mood .chip').forEach(function (el) {
+        el.setAttribute('data-luce', '');
+        el.addEventListener('pointermove', function (e) {
+          var r = el.getBoundingClientRect();
+          el.style.setProperty('--cta-x', (e.clientX - r.left) + 'px');
+          el.style.setProperty('--cta-y', (e.clientY - r.top) + 'px');
+        });
       });
 
       /* ---------- Mobile: pulsante "Personalizza" ---------- */
