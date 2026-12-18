@@ -386,17 +386,14 @@
       font-size: .9rem; color: var(--muted);
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem 2rem;
     }
-    footer p { margin: 0; }
+    /* Su schermi larghi LinkedIn resta a destra, dove il filo scende verso il fondo */
+    @media (min-width: 40rem) { .social { margin-left: auto; } }
     .social {
       display: inline-flex; align-items: center; min-height: 44px;
       color: var(--fg); font-weight: 600; font-size: .9rem;
       text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em;
     }
     .social:hover { text-decoration-thickness: 2px; }
-    kbd {
-      font-family: var(--mono); font-size: .85em;
-      padding: .1em .45em; border: 1px solid currentColor; border-radius: var(--raggio-ui);
-    }
 
     @media (forced-colors: active) {
       .filo path { stroke: CanvasText; }
@@ -460,7 +457,6 @@
   </main>
 
   <footer>
-    <p>Questo sito si usa anche solo con la tastiera: prova il tasto <kbd>Tab</kbd>.</p>
     <a class="social" href="https://www.linkedin.com/in/arianna-giordano/" data-tappa>LinkedIn</a>
   </footer>
 
