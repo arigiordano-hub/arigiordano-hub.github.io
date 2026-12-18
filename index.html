@@ -276,14 +276,17 @@
 
     .cta {
       display: inline-flex; align-items: center; gap: .6rem;
-      min-height: 48px; padding: 0 1.5rem;
+      min-height: 48px; padding: .75rem 1.5rem;
+      line-height: 1.25; text-align: center; text-wrap: balance;
       background: var(--cta-bg); color: var(--cta-fg);
       border-radius: var(--radius);
       font-weight: 600; text-decoration: none;
       transition: background-color .3s ease, color .3s ease;
     }
-    .cta span[aria-hidden] { transition: transform .2s ease; }
-    .cta:hover span[aria-hidden], .cta:focus-visible span[aria-hidden] { transform: translateX(4px); }
+    /* La freccia sta dentro il testo (unita all'ultima parola da uno spazio indivisibile):
+       se il testo va a capo, la segue invece di restare sola sul bordo */
+    .cta-freccia { position: relative; left: 0; margin-left: .25em; transition: left .2s ease; }
+    .cta:hover .cta-freccia, .cta:focus-visible .cta-freccia { left: 4px; }
 
     /* --- Dettagli per stile --- */
     /* Personale: principi in corsivo, tutto morbido */
@@ -320,7 +323,7 @@
       --cta-bordo: var(--fg);
       position: relative; overflow: visible; isolation: isolate;
       background: transparent; color: var(--fg);
-      padding: 0 1.4rem; border: 1px solid var(--cta-bordo); border-radius: 0;
+      padding: .75rem 1.4rem; border: 1px solid var(--cta-bordo); border-radius: 0;
       font-weight: 600; letter-spacing: .04em;
     }
     [data-mood="portfolio"][data-tema="scuro"] .cta { --cta-bordo: #8a8984; --luce-colore: #ffffff; }
@@ -363,7 +366,7 @@
     /* Commerciale: principi in schede, pulsante deciso */
     [data-mood="commerciale"] .principi li { background: var(--card); border-radius: 18px; padding: 1rem 1.15rem 1.1rem; }
     [data-mood="commerciale"][data-contrast="alto"] .principi li { border: 2px solid var(--fg); }
-    [data-mood="commerciale"] .cta { min-height: 54px; padding: 0 1.8rem; font-weight: 800; box-shadow: 0 8px 24px color-mix(in srgb, var(--cta-bg) 30%, transparent); }
+    [data-mood="commerciale"] .cta { min-height: 54px; padding: .875rem 1.8rem; font-weight: 800; box-shadow: 0 8px 24px color-mix(in srgb, var(--cta-bg) 30%, transparent); }
 
     /* ===== Il filo: collega gli elementi nell'ordine di lettura ===== */
     .filo {
@@ -404,6 +407,14 @@
       text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em;
     }
     .social:hover { text-decoration-thickness: 2px; }
+
+    /* Mobile: CTA a tutta larghezza della colonna, comoda da toccare e su una riga sola;
+       se il testo va comunque a capo (testo grande, schermi minimi) resta centrato e con respiro */
+    @media (max-width: 40rem) {
+      [data-mood] .cta { display: flex; width: 100%; justify-content: center; padding-inline: 1rem; }
+      /* Su mobile il filo corre solo a sinistra: a destra basta il margine normale */
+      main, footer, .tools { padding-right: var(--margine); }
+    }
 
     @media (forced-colors: active) {
       .filo path { stroke: CanvasText; }
@@ -463,7 +474,7 @@
     </ul>
 
     <div data-tappa>
-      <a class="cta" href="mailto:arigiordano@gmail.com">Raccontami il tuo progetto <span aria-hidden="true">→</span></a>
+      <a class="cta" href="mailto:arigiordano@gmail.com"><span class="cta-testo">Raccontami il tuo progetto<span class="cta-freccia" aria-hidden="true">&nbsp;→</span></span></a>
     </div>
   </main>
 
